@@ -1,0 +1,28 @@
+; dsound.def
+;
+; Export table for hijacking dsound.dll (native in the game directory, or
+; WINEDLLOVERRIDES="dsound=n,b"). Each export is a trampoline in src/proxy.c
+; that jumps into Wine's builtin dsound, resolved via its full system32 path.
+; PE forwarders to "DSOUND.*" do not work under Wine: the target resolves to
+; this proxy itself and the builtin never loads.
+;
+; Ordinals match Wine's dsound.dll.spec (4 and 5 are unused there):
+; https://github.com/wine-mirror/wine/blob/master/dlls/dsound/dsound.spec
+
+LIBRARY dsound
+
+EXPORTS
+    DirectSoundCreate            = proxy_DirectSoundCreate            @1
+    DirectSoundEnumerateA        = proxy_DirectSoundEnumerateA        @2
+    DirectSoundEnumerateW        = proxy_DirectSoundEnumerateW        @3
+    DirectSoundCaptureCreate     = proxy_DirectSoundCaptureCreate     @6
+    DirectSoundCaptureEnumerateA = proxy_DirectSoundCaptureEnumerateA @7
+    DirectSoundCaptureEnumerateW = proxy_DirectSoundCaptureEnumerateW @8
+    GetDeviceID                  = proxy_GetDeviceID                  @9
+    DirectSoundFullDuplexCreate  = proxy_DirectSoundFullDuplexCreate  @10
+    DirectSoundCreate8           = proxy_DirectSoundCreate8           @11
+    DirectSoundCaptureCreate8    = proxy_DirectSoundCaptureCreate8    @12
+    DllCanUnloadNow              = proxy_DllCanUnloadNow
+    DllGetClassObject            = proxy_DllGetClassObject
+    DllRegisterServer            = proxy_DllRegisterServer
+    DllUnregisterServer          = proxy_DllUnregisterServer

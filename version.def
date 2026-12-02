@@ -1,0 +1,31 @@
+; version.def
+;
+; Export table for hijacking version.dll (native in the game directory, or
+; WINEDLLOVERRIDES="version=n,b"). Each export is a trampoline in src/proxy.c
+; that jumps into Wine's builtin version, resolved via its full system32 path.
+; PE forwarders to "VERSION.*" do not work under Wine: the target resolves to
+; this proxy itself and the builtin never loads.
+;
+; Wine's version.spec assigns ordinals by list order; GetFileVersionInfoByHandle
+; is not in Wine's spec and resolves to NULL (nothing under Wine imports it).
+
+LIBRARY version
+
+EXPORTS
+    GetFileVersionInfoA         = proxy_GetFileVersionInfoA
+    GetFileVersionInfoByHandle  = proxy_GetFileVersionInfoByHandle
+    GetFileVersionInfoExA       = proxy_GetFileVersionInfoExA
+    GetFileVersionInfoExW       = proxy_GetFileVersionInfoExW
+    GetFileVersionInfoSizeA     = proxy_GetFileVersionInfoSizeA
+    GetFileVersionInfoSizeExA   = proxy_GetFileVersionInfoSizeExA
+    GetFileVersionInfoSizeExW   = proxy_GetFileVersionInfoSizeExW
+    GetFileVersionInfoSizeW     = proxy_GetFileVersionInfoSizeW
+    GetFileVersionInfoW         = proxy_GetFileVersionInfoW
+    VerFindFileA                = proxy_VerFindFileA
+    VerFindFileW                = proxy_VerFindFileW
+    VerInstallFileA             = proxy_VerInstallFileA
+    VerInstallFileW             = proxy_VerInstallFileW
+    VerLanguageNameA            = proxy_VerLanguageNameA
+    VerLanguageNameW            = proxy_VerLanguageNameW
+    VerQueryValueA              = proxy_VerQueryValueA
+    VerQueryValueW              = proxy_VerQueryValueW
