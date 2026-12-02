@@ -15,8 +15,8 @@ or fps-dependent mouse input there as well, but that is untested.
 
 ## Install
 
-Build the DLLs (see Building), copy `build/dsound.dll` next to the game's exe
-and add this to the launch options:
+Download the DLLs from Releases (or see Building), copy `dsound.dll` next to the
+game's exe and add this to the launch options:
 
 ```
 WINEDLLOVERRIDES="dsound=n,b" %command%
