@@ -14,13 +14,13 @@ BUILD=build
 mkdir -p "$BUILD"
 
 CFLAGS=(-O2 -std=c11 -Wall -Wextra -DWIN32_LEAN_AND_MEAN -DUNICODE -D_UNICODE)
-LIBS=(-luser32 -lgdi32 -static-libgcc)
+LIBS=(-luser32 -static-libgcc)
 
 echo "== main.c (i686) =="
 "$CC" -c "${CFLAGS[@]}" src/main.c -o "$BUILD/main.o"
 
 echo "== borderless_rawinput.dll (plain, for an injector / LoadLibrary) =="
-"$CC" -shared -o "$BUILD/borderless_rawinput.dll" "$BUILD/main.o" "${LIBS[@]}"
+"$CC" -shared -o "$BUILD/borderless_rawinput.dll" "$BUILD/main.o" -Wl,--exclude-all-symbols "${LIBS[@]}"
 
 echo "== version.dll (proxy, WINEDLLOVERRIDES=version=n,b) =="
 "$CC" -c "${CFLAGS[@]}" -DBLRI_PROXY -DBLRI_PROXY_VERSION src/main.c -o "$BUILD/main_version.o"

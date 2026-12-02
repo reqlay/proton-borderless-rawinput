@@ -61,6 +61,7 @@ Proton builds cache the builtin resolution), use `dsound.dll` with
 |---|---|---|
 | `BLRI_BORDERLESS` | `1` | Set `0` to leave the window alone |
 | `BLRI_CURSOR` | `1` | Set `0` to leave the cursor alone |
+| `BLRI_DEBUG` | `0` | Set `1` for verbose focus and cursor-lock logging |
 
 ## Diagnostics
 

@@ -19,7 +19,6 @@
 #include <stdio.h>
 #include <stdarg.h>
 
-static HANDLE stop_evt;
 static FILE *logf;
 static BOOL borderless_enabled = TRUE;
 static BOOL cursor_enabled = TRUE;
@@ -38,10 +37,12 @@ void proxy_init(void);
 
 static void log_init(void)
 {
+    static const char name[] = "borderless_rawinput.log";
     char path[MAX_PATH];
-    if (GetTempPathA(MAX_PATH, path))
+    DWORD len = GetTempPathA(MAX_PATH, path);
+    if (len && len + sizeof(name) <= MAX_PATH)
     {
-        lstrcatA(path, "borderless_rawinput.log");
+        lstrcatA(path, name);
         logf = fopen(path, "a");
     }
 }
@@ -182,6 +183,12 @@ static void show_cursor(void)
     }
 }
 
+static void release_cursor(void)
+{
+    show_cursor();
+    ClipCursor(NULL);
+}
+
 static void clip_to_client(HWND hwnd)
 {
     RECT client;
@@ -197,7 +204,7 @@ static void clip_to_client(HWND hwnd)
     ClipCursor(&clip);
 }
 
-static DWORD WINAPI worker(LPVOID arg)
+__attribute__((noreturn)) static DWORD WINAPI worker(LPVOID arg)
 {
     (void)arg;
     DWORD pid = GetCurrentProcessId();
@@ -210,13 +217,14 @@ static DWORD WINAPI worker(LPVOID arg)
     int stable_ticks = 0;
     for (;;)
     {
-        if (WaitForSingleObject(stop_evt, 100) == WAIT_OBJECT_0)
-            break;
+        Sleep(100);
 
         DBG("tick t=%lu hwnd=%p", GetTickCount(), (void *)hwnd);
         HWND found = find_main_window(pid);
         if (found != hwnd)
         {
+            if (focused && cursor_enabled)
+                release_cursor();
             hwnd = found;
             focused = FALSE;
             last_style = 0;
@@ -270,20 +278,11 @@ static DWORD WINAPI worker(LPVOID arg)
             else if (focused)
             {
                 DBG("cursor unlock t=%lu", GetTickCount());
-                show_cursor();
-                ClipCursor(NULL);
+                release_cursor();
             }
         }
         focused = fg;
     }
-
-    if (focused)
-    {
-        show_cursor();
-        ClipCursor(NULL);
-    }
-    log_msg("worker stopped");
-    return 0;
 }
 
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
@@ -292,12 +291,15 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
     if (reason == DLL_PROCESS_ATTACH)
     {
         DisableThreadLibraryCalls(inst);
+        // The worker runs until process exit, so FreeLibrary must never unmap its code
+        HMODULE self;
+        GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
+                           (LPCWSTR)DllMain, &self);
         log_init();
         read_config();
 #ifdef BLRI_PROXY
         proxy_init();
 #endif
-        stop_evt = CreateEventW(NULL, TRUE, FALSE, NULL);
         log_msg("attached pid=%lu", GetCurrentProcessId());
         HANDLE thread = CreateThread(NULL, 0, worker, NULL, 0, NULL);
         if (thread)
@@ -305,17 +307,9 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
     }
     else if (reason == DLL_PROCESS_DETACH)
     {
-        if (stop_evt)
-            SetEvent(stop_evt);
-        /* Restore the desktop cursor even if the worker has not run yet. */
-        show_cursor();
-        ClipCursor(NULL);
-        Sleep(150);
+        // Pinned, so this runs only at process exit, after the worker thread is gone
+        release_cursor();
         log_msg("detached");
-        if (logf)
-            fclose(logf);
-        if (stop_evt)
-            CloseHandle(stop_evt);
     }
     return TRUE;
 }
