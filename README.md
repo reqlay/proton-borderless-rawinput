@@ -3,7 +3,7 @@
 A hacky fix for older 32-bit games under Wine and Proton. It does two things:
 
 - **Borderless fullscreen** for games that don't have it
-- **Raw mouse input** for games that read the Windows cursor, in place of RInput
+- **Raw mouse input** for games that read the Windows cursor, in place of [RInput](https://github.com/VolsandJezuz/Rinput-Library) for example
 
 ## Requirements
 
