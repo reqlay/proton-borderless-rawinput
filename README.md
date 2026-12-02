@@ -3,7 +3,7 @@
 A hacky fix for older 32-bit games under Wine and Proton. It does two things:
 
 - **Borderless fullscreen** for games that don't have it
-- **Raw mouse input** for games that read the Windows cursor, in place of [RInput](https://github.com/VolsandJezuz/Rinput-Library) for example
+- **Raw mouse input** for games that read the Windows cursor, in place of [RInput](https://github.com/VolsandJezuz/Rinput-Library)
 
 ## Requirements
 
@@ -36,8 +36,9 @@ Run the game in windowed mode.
 | `BLRI_CURSOR` | `1` | Set `0` to leave the cursor alone |
 | `BLRI_DEBUG` | `0` | Set `1` for verbose focus and cursor-lock logging |
 
-The log is `%TEMP%\borderless_rawinput.log` inside the prefix, and also goes to
-stderr (`PROTON_LOG=1`).
+The log is written to
+`compatdata/<appid>/pfx/drive_c/users/steamuser/AppData/Local/Temp/borderless_rawinput.log`
+under Proton (`%TEMP%` in the prefix) and to stderr (`PROTON_LOG=1`).
 
 ## Tested games
 
