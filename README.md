@@ -15,15 +15,16 @@ or fps-dependent mouse input there as well, but that is untested.
 
 ## Install
 
-Download the DLLs from Releases (or see Building), copy `dsound.dll` next to the
-game's exe and add this to the launch options:
+Download the DLLs from Releases (or see Building). Copy one of them next to the
+game's exe and add the matching override to the launch options:
 
-```
-WINEDLLOVERRIDES="dsound=n,b" %command%
-```
+| DLL | Launch options |
+|---|---|
+| `dsound.dll` | `WINEDLLOVERRIDES="dsound=n,b" %command%` |
+| `version.dll` | `WINEDLLOVERRIDES="version=n,b" %command%` |
 
-If the log stays empty, use `version.dll` with `version=n,b` instead. The plain
-`borderless_rawinput.dll` is meant for DLL injectors, but injection is untested.
+Use the one the game doesn't already ship or use for a mod.
+`borderless_rawinput.dll` is for DLL injectors (untested).
 
 Run the game in windowed mode.
 
