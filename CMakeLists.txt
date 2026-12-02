@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(borderless_rawinput C)
+project(blri C)
 
 set(CMAKE_C_STANDARD 11)
 add_compile_options(-O2 -Wall -Wextra -DWIN32_LEAN_AND_MEAN -DUNICODE -D_UNICODE)
@@ -20,7 +20,7 @@ function(helper_dll name def)
     endif()
 endfunction()
 
-helper_dll(borderless_rawinput "")
+helper_dll(blri "")
 helper_dll(version version.def)
 helper_dll(dsound dsound.def)
 target_compile_definitions(version PRIVATE BLRI_PROXY_VERSION)

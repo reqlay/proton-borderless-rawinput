@@ -1,4 +1,4 @@
-# borderless-rawinput
+# proton-borderless-rawinput
 
 A hacky fix for older 32-bit games under Wine and Proton. It does two things:
 
@@ -24,7 +24,7 @@ game's exe and add the matching override to the launch options:
 | `version.dll` | `WINEDLLOVERRIDES="version=n,b" %command%` |
 
 Use the one the game doesn't already ship or use for a mod.
-`borderless_rawinput.dll` is for DLL injectors (untested).
+`blri.dll` is for DLL injectors (untested).
 
 Run the game in windowed mode.
 
@@ -37,7 +37,7 @@ Run the game in windowed mode.
 | `BLRI_DEBUG` | `0` | Set `1` for verbose focus and cursor-lock logging |
 
 The log is written to
-`compatdata/<appid>/pfx/drive_c/users/steamuser/AppData/Local/Temp/borderless_rawinput.log`
+`compatdata/<appid>/pfx/drive_c/users/steamuser/AppData/Local/Temp/blri.log`
 under Proton (`%TEMP%` in the prefix) and to stderr (`PROTON_LOG=1`).
 
 ## Tested games

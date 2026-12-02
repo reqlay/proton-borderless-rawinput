@@ -1,5 +1,5 @@
 /*
- * borderless-rawinput: a 32-bit Win32 helper DLL for Proton/Wine games.
+ * proton-borderless-rawinput: a 32-bit Win32 helper DLL for Proton/Wine games.
  *
  * Two jobs, both done with plain Win32 calls (no input hooks):
  *   1. Turn the game's window into borderless fullscreen by stripping its
@@ -37,7 +37,7 @@ void proxy_init(void);
 
 static void log_init(void)
 {
-    static const char name[] = "borderless_rawinput.log";
+    static const char name[] = "blri.log";
     char path[MAX_PATH];
     DWORD len = GetTempPathA(MAX_PATH, path);
     if (len && len + sizeof(name) <= MAX_PATH)

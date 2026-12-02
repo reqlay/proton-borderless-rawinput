@@ -19,8 +19,8 @@ LIBS=(-luser32 -static-libgcc)
 echo "== main.c (i686) =="
 "$CC" -c "${CFLAGS[@]}" src/main.c -o "$BUILD/main.o"
 
-echo "== borderless_rawinput.dll (plain, for an injector / LoadLibrary) =="
-"$CC" -shared -o "$BUILD/borderless_rawinput.dll" "$BUILD/main.o" -Wl,--exclude-all-symbols "${LIBS[@]}"
+echo "== blri.dll (plain, for an injector / LoadLibrary) =="
+"$CC" -shared -o "$BUILD/blri.dll" "$BUILD/main.o" -Wl,--exclude-all-symbols "${LIBS[@]}"
 
 echo "== version.dll (proxy, WINEDLLOVERRIDES=version=n,b) =="
 "$CC" -c "${CFLAGS[@]}" -DBLRI_PROXY -DBLRI_PROXY_VERSION src/main.c -o "$BUILD/main_version.o"
@@ -33,5 +33,5 @@ echo "== dsound.dll (proxy, WINEDLLOVERRIDES=dsound=n,b) =="
 "$CC" -shared -o "$BUILD/dsound.dll" "$BUILD/main_dsound.o" "$BUILD/proxy_dsound.o" dsound.def "${LIBS[@]}"
 
 echo
-echo "Built: $BUILD/borderless_rawinput.dll $BUILD/version.dll $BUILD/dsound.dll"
+echo "Built: $BUILD/blri.dll $BUILD/version.dll $BUILD/dsound.dll"
 file "$BUILD"/*.dll
