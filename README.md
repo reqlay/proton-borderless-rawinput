@@ -44,7 +44,9 @@ under Proton (`%TEMP%` in the prefix) and to stderr (`PROTON_LOG=1`).
 
 | Game | Setup | Status |
 |---|---|---|
-| Black Ops (`BlackOpsMP.exe`) | Proton-Wineland, dsound proxy | Works |
+| Call of Duty: World at War | Proton-Wineland, dsound proxy | Works |
+| Call of Duty: Black Ops | Proton-Wineland, dsound proxy | Works |
+| Call of Duty: Black Ops II | Proton-Wineland, dsound proxy | Works |
 
 ## Building
 
