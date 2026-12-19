@@ -6,19 +6,28 @@
  * the loaded module named dsound.dll, and the builtin never loads. Instead
  * each export is a naked trampoline into the builtin, resolved at load time
  * through its full system32 path, which bypasses the native/builtin load
- * order. WOW64 redirects system32 to the 32-bit builtin for this process.
+ * order. In a 32-bit process WOW64 redirects system32 to the 32-bit builtin.
  */
 
 #include <windows.h>
 
 void log_msg(const char *fmt, ...);
 
-/* i386 C symbols carry a leading underscore in asm operands */
+/* i386 C symbols carry a leading underscore in asm operands; x86-64 has
+ * none and needs a RIP-relative operand. */
+#if defined(__x86_64__)
+#define JMP_SLOT(name) __asm__ ("jmp *p_" #name "(%rip)")
+#elif defined(__i386__)
+#define JMP_SLOT(name) __asm__ ("jmp *_p_" #name)
+#else
+#error "proxy trampolines support only i386 and x86-64"
+#endif
+
 #define PROXY_FUNC(name)                                     \
     static void *p_##name __attribute__((used));             \
     __declspec(naked) void proxy_##name(void)                \
     {                                                        \
-        __asm__ ("jmp *_p_" #name);                          \
+        JMP_SLOT(name);                                      \
     }
 
 struct proxy_func
